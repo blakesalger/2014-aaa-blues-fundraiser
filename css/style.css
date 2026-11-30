@@ -3026,3 +3026,86 @@ a.price-tile-onsale .price-note {
 .shoutout-feature.shoutout-closed .shoutout-form-wrap .site-form {
   position: static;
 }
+
+/* ---- More raffles (50/50 raffle page) ---- */
+.more-raffles {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid #E4E9F1;
+}
+
+.more-raffles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 28px;
+  text-align: left;
+}
+
+.more-raffle-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.more-raffle-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(4, 30, 66, 0.18);
+}
+
+.more-raffle-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.more-raffle-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px 16px 18px;
+}
+
+.more-raffle-body h3 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  color: var(--navy);
+}
+
+.more-raffle-body p {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  color: var(--gray-dark);
+}
+
+.more-raffle-body .more-raffle-meta {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gray-mid);
+}
+
+.more-raffle-link {
+  margin-top: auto;
+  padding-top: 6px;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+@media (max-width: 1000px) {
+  .more-raffles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .more-raffles-grid {
+    grid-template-columns: 1fr;
+  }
+}
