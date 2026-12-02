@@ -25,3 +25,4 @@
 #   ONECAUSE_API_KEY         - your OneCause API key (sent as "Authorization: api <key>")
 # Optional:
 #   RAFFLE_WINNER_SHARE_PCT  - winner's percentage of the pot (default 50)
+#   RAFFLE_POT_ADJUSTMENT    - flat dollar amount added to the total OneCause reports (default 1500; 0 removes it)

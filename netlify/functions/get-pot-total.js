@@ -38,6 +38,10 @@ export default async () => {
   const eventId = (process.env.ONECAUSE_EVENT_ID || "").trim();
   const apiKey = (process.env.ONECAUSE_API_KEY || "").trim();
   const winnerSharePct = parseFloat(process.env.RAFFLE_WINNER_SHARE_PCT || "50");
+  // Flat amount added to the total OneCause reports. Defaults to $1,500; set the
+  // RAFFLE_POT_ADJUSTMENT env var in Netlify to change it (0 removes it).
+  const parsedAdjustment = parseFloat(process.env.RAFFLE_POT_ADJUSTMENT ?? "1500");
+  const adjustment = Number.isFinite(parsedAdjustment) ? parsedAdjustment : 0;
 
   if (!orgId || !eventId || !apiKey) {
     console.error("Missing ONECAUSE_ORG_ID, ONECAUSE_EVENT_ID, or ONECAUSE_API_KEY env vars");
@@ -51,7 +55,7 @@ export default async () => {
   try {
     const { rows } = await fetchAllActivities({ orgId, eventId, apiKey });
     const snapshot = {
-      ...summarize(rows, { winnerSharePct }),
+      ...summarize(rows, { winnerSharePct, adjustment }),
       lastUpdated: new Date().toISOString(),
       pollOk: true,
     };

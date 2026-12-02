@@ -164,7 +164,7 @@ export function estimateTickets(_revenue, quantity) {
   return Math.max(Math.round(num(quantity)), 1);
 }
 
-export function summarize(rows, { winnerSharePct = 50 } = {}) {
+export function summarize(rows, { winnerSharePct = 50, adjustment = 0 } = {}) {
   const raffleRows = rows.filter(isRaffle);
   const collected = raffleRows.filter(isCollected);
 
@@ -175,7 +175,9 @@ export function summarize(rows, { winnerSharePct = 50 } = {}) {
     totalRevenue += revenue;
     ticketCount += estimateTickets(revenue, row.quantity);
   }
-  totalRevenue = Math.round(totalRevenue * 100) / 100;
+  // `adjustment` is a flat amount added on top of what OneCause reports (e.g. cash
+  // sales collected outside OneCause). It counts toward the total and the winner's share.
+  totalRevenue = Math.round((totalRevenue + adjustment) * 100) / 100;
 
   const winnerPot = Math.round(((totalRevenue * winnerSharePct) / 100) * 100) / 100;
   const programShare = Math.round((totalRevenue - winnerPot) * 100) / 100;
@@ -186,6 +188,7 @@ export function summarize(rows, { winnerSharePct = 50 } = {}) {
     winnerPot,
     programShare,
     winnerSharePct,
+    adjustment,
     purchaseCount: collected.length,
     raffleLinesSeen: raffleRows.length,
     refundedOrUnpaidLines: raffleRows.length - collected.length,
