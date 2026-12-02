@@ -3109,3 +3109,122 @@ a.price-tile-onsale .price-note {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---- 50/50 raffle: sponsor badge in the hero + realtor contact section ---- */
+.raffle-sponsored-by {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 18px auto 0;
+  padding: 8px 20px;
+  background: var(--white);
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  text-decoration: none;
+}
+
+.raffle-sponsored-by-label {
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+.raffle-sponsored-by img {
+  height: 76px;
+  width: auto;
+  display: block;
+}
+
+.realtor-card {
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) 1fr;
+  gap: 36px;
+  align-items: center;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px;
+  background: var(--white);
+  border: 1px solid #E4E9F1;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+}
+
+.realtor-logo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.realtor-eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gray-mid);
+}
+
+.realtor-info h2 {
+  margin: 0 0 6px;
+  color: var(--navy);
+}
+
+.realtor-lead {
+  margin: 0 0 14px;
+  font-size: 1.1rem;
+  color: var(--gray-dark);
+}
+
+.realtor-name {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.realtor-contact {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.realtor-contact a {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.realtor-contact a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .realtor-card {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .realtor-logo {
+    max-width: 220px;
+    margin: 0 auto;
+  }
+
+  .raffle-sponsored-by {
+    flex-direction: column;
+    gap: 4px;
+    border-radius: 18px;
+    padding: 10px 20px;
+  }
+}
