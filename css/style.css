@@ -3228,3 +3228,14 @@ a.price-tile-onsale .price-note {
     padding: 10px 20px;
   }
 }
+
+/* ---- 3v3 registration: "division closed" banner ---- */
+.division-closed-banner span {
+  display: block;
+  margin-top: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--white);
+}
