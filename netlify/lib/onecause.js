@@ -133,6 +133,42 @@ export function isRaffle(row) {
   return String(row.purchased_item_type || "").trim().toLowerCase() === "raffle";
 }
 
+// OneCause files EVERY raffle on the event (50/50, Blues ticket package, purse,
+// earrings, scratchers...) under purchased_item_type "Raffle". What tells them
+// apart is the raffle's name, in `activity_details` ("the Raffle name" per the
+// OneCause docs). Fall back to the other descriptive fields if it is blank.
+export function raffleName(row) {
+  for (const key of ["activity_details", "integration_description", "description", "activity_display_name"]) {
+    const value = String(row[key] ?? "").trim();
+    if (value) return value;
+  }
+  return "";
+}
+
+// Compare names ignoring case, spaces and punctuation, so "50/50", "50-50",
+// "50 / 50" and "5050" all look the same.
+function squash(text) {
+  return String(text ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+}
+
+// Default: only raffles with "50/50" in the name. Override with the
+// RAFFLE_NAME_MATCH env var (comma-separated; a raffle counts if its name
+// contains ANY of the terms).
+export const DEFAULT_RAFFLE_MATCH = ["50/50"];
+
+export function parseMatchTerms(value) {
+  const terms = String(value ?? "")
+    .split(",")
+    .map((t) => squash(t))
+    .filter(Boolean);
+  return terms.length ? terms : DEFAULT_RAFFLE_MATCH.map(squash);
+}
+
+export function matchesPotRaffle(row, terms = parseMatchTerms("")) {
+  const name = squash(raffleName(row));
+  return terms.some((t) => name.includes(t));
+}
+
 // Only count money that has actually been collected and not given back.
 export function isCollected(row) {
   const status = String(row.payment_status || "").trim().toLowerCase();
@@ -164,9 +200,25 @@ export function estimateTickets(_revenue, quantity) {
   return Math.max(Math.round(num(quantity)), 1);
 }
 
-export function summarize(rows, { winnerSharePct = 50, adjustment = 0 } = {}) {
-  const raffleRows = rows.filter(isRaffle);
+export function summarize(rows, { winnerSharePct = 50, adjustment = 0, matchTerms = parseMatchTerms("") } = {}) {
+  const allRaffleRows = rows.filter(isRaffle);
+  // Only the 50/50 raffle feeds the pot; the other raffles are tallied separately below.
+  const raffleRows = allRaffleRows.filter((row) => matchesPotRaffle(row, matchTerms));
   const collected = raffleRows.filter(isCollected);
+
+  // Per-raffle breakdown (names + dollars only, no supporter info) so it is easy
+  // to confirm from /api/pot-total which raffles were counted and which were not.
+  const byName = new Map();
+  for (const row of allRaffleRows) {
+    const name = raffleName(row) || "(no name)";
+    const entry = byName.get(name) || { name, counted: matchesPotRaffle(row, matchTerms), lines: 0, revenue: 0 };
+    if (isCollected(row)) {
+      entry.lines += 1;
+      entry.revenue = Math.round((entry.revenue + lineRevenue(row)) * 100) / 100;
+    }
+    byName.set(name, entry);
+  }
+  const raffleBreakdown = [...byName.values()].sort((a, b) => b.revenue - a.revenue);
 
   let totalRevenue = 0;
   let ticketCount = 0;
@@ -192,5 +244,7 @@ export function summarize(rows, { winnerSharePct = 50, adjustment = 0 } = {}) {
     purchaseCount: collected.length,
     raffleLinesSeen: raffleRows.length,
     refundedOrUnpaidLines: raffleRows.length - collected.length,
+    otherRaffleLinesIgnored: allRaffleRows.length - raffleRows.length,
+    raffleBreakdown,
   };
 }

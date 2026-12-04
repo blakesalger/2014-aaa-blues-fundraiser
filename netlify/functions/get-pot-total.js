@@ -14,7 +14,7 @@
 // All OneCause specifics (auth header, endpoint, field names) live in
 // ../lib/onecause.js.
 
-import { fetchAllActivities, summarize } from "../lib/onecause.js";
+import { fetchAllActivities, summarize, parseMatchTerms } from "../lib/onecause.js";
 
 const MEMORY_TTL_MS = 45 * 1000;
 let cache = null; // { at: ms, snapshot: {...} } — survives while the function stays warm
@@ -33,7 +33,17 @@ function respond(body, status = 200) {
   return new Response(JSON.stringify(body), { status, headers });
 }
 
-export default async () => {
+// The per-raffle breakdown (names + dollars of every raffle on the event) is only
+// shown when asked for with /api/pot-total?breakdown=1 — handy for checking which
+// raffles were counted — and is left out of the normal public response.
+function publicView(snapshot, showBreakdown) {
+  if (showBreakdown) return snapshot;
+  const { raffleBreakdown, ...rest } = snapshot;
+  return rest;
+}
+
+export default async (req) => {
+  const showBreakdown = new URL(req.url).searchParams.has("breakdown");
   const orgId = (process.env.ONECAUSE_ORG_ID || "").trim();
   const eventId = (process.env.ONECAUSE_EVENT_ID || "").trim();
   const apiKey = (process.env.ONECAUSE_API_KEY || "").trim();
@@ -43,31 +53,35 @@ export default async () => {
   const parsedAdjustment = parseFloat(process.env.RAFFLE_POT_ADJUSTMENT ?? "1500");
   const adjustment = Number.isFinite(parsedAdjustment) ? parsedAdjustment : 0;
 
+  // Only raffles whose name contains one of these terms count toward the pot
+  // (default "50/50"). Set RAFFLE_NAME_MATCH in Netlify to change it.
+  const matchTerms = parseMatchTerms(process.env.RAFFLE_NAME_MATCH);
+
   if (!orgId || !eventId || !apiKey) {
     console.error("Missing ONECAUSE_ORG_ID, ONECAUSE_EVENT_ID, or ONECAUSE_API_KEY env vars");
     return respond({ error: "not configured" }, 503);
   }
 
   if (cache && Date.now() - cache.at < MEMORY_TTL_MS) {
-    return respond(cache.snapshot);
+    return respond(publicView(cache.snapshot, showBreakdown));
   }
 
   try {
     const { rows } = await fetchAllActivities({ orgId, eventId, apiKey });
     const snapshot = {
-      ...summarize(rows, { winnerSharePct, adjustment }),
+      ...summarize(rows, { winnerSharePct, adjustment, matchTerms }),
       lastUpdated: new Date().toISOString(),
       pollOk: true,
     };
     cache = { at: Date.now(), snapshot };
-    return respond(snapshot);
+    return respond(publicView(snapshot, showBreakdown));
   } catch (err) {
     console.error(
       "OneCause fetch failed:",
       err && err.status ? `HTTP ${err.status} from ${err.url} — ${err.bodyText}` : String(err)
     );
     // Serve the last good total if we have one (the page shows its "as of" time).
-    if (cache) return respond({ ...cache.snapshot, pollOk: false });
+    if (cache) return respond({ ...publicView(cache.snapshot, showBreakdown), pollOk: false });
     return respond({ error: "temporarily unavailable" }, 503);
   }
 };
