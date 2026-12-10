@@ -20,9 +20,20 @@
 # This must be a real redirect (301), NOT a rewrite (200): the pages use relative
 # paths like css/style.css, which break when the page is served from /raffle/
 # (a trailing slash — e.g. from a QR code — makes the browser look in /raffle/css/...).
-# Netlify matches these paths case-insensitively and ignores a trailing slash.
+# A trailing slash is ignored (/raffle and /raffle/ both work), but capitalization
+# matters, so the common capitalized spellings are listed separately.
 [[redirects]]
   from = "/raffle"
+  to = "/50-50-raffle.html"
+  status = 301
+
+[[redirects]]
+  from = "/Raffle"
+  to = "/50-50-raffle.html"
+  status = 301
+
+[[redirects]]
+  from = "/RAFFLE"
   to = "/50-50-raffle.html"
   status = 301
 
