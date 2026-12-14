@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AAA Blues 3v3 Fundraiser Tournament | 2014 AAA St Louis Blues</title>
-<meta name="description" content="Register your 6U/8U team for the AAA Blues 3v3 Fundraiser Tournament, January 1-3, 2027 at Centene Community Ice Center. Proceeds support the 2014 AAA St Louis Blues' trip to Pee-Wee Quebec.">
+<meta name="description" content="The AAA Blues 3v3 Fundraiser Tournament for 6U/8U players, January 1-3, 2027 at Centene Community Ice Center. Proceeds support the 2014 AAA St Louis Blues' trip to Pee-Wee Quebec.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bebas+Neue&family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -54,8 +54,7 @@
       tournament for 6U and 8U players from around the St. Louis region. Bring your full team, a
       group of friends, or a mixed squad &mdash; this event is all about getting kids on the ice
       and having a great time. We'll do our best to match teams of similar skill level so every
-      game is fun and competitive for everyone involved. We're also hoping to add a girls
-      division if we receive enough registrations &mdash; let us know your interest when you sign up!
+      game is fun and competitive for everyone involved.
     </p>
   </div>
 </section>
@@ -84,13 +83,9 @@
     </div>
 
     <div class="info-box" style="border-left-color: var(--gold);">
-      <h4 style="margin-bottom:4px;">Spots Are Limited!</h4>
-      <p style="margin:0;">The field is capped at 32 teams to keep the schedule manageable and make sure everyone gets their full 8 games. Register early &mdash; spots will go fast! Registration and your team's spot are not guaranteed until final payment has been received.</p>
+      <h4 style="margin-bottom:4px;">Registration Is Now Closed</h4>
+      <p style="margin:0;">The field was capped at 32 teams to keep the schedule manageable and make sure everyone gets their full 8 games. Tournament schedules will be posted soon &mdash; stay tuned for updates.</p>
     </div>
-
-    <p style="text-align:center; margin-top:28px;">
-      <a class="btn btn-gold ticket-feature-btn" href="#register">Register Now &rarr;</a>
-    </p>
   </div>
 </section>
 
@@ -192,230 +187,29 @@
 <section id="register">
   <div class="container">
     <h2 class="section-title">Team Registration</h2>
-    <p class="section-intro">
-      Fill out the form below to reserve your team's spot. We'll follow up by email with your
-      game schedule once it's finalized in December.
-    </p>
 
     <div class="alert-banner division-closed-banner">
-      8U Division is Closed
-      <span>Thank you to all of our 8U teams that have entered. We still have a few 6U spots remaining.</span>
+      Registration Is Now Closed
+      <span>Tournament schedules will be posted soon. Stay tuned for updates.</span>
     </div>
 
-    <form class="site-form" name="3v3-team-entry" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/3v3-success.html">
-      <input type="hidden" name="form-name" value="3v3-team-entry">
-      <p class="honeypot">
-        <label>Don't fill this out if you're human: <input name="bot-field"></label>
-      </p>
-
-      <fieldset>
-        <legend>Team Information</legend>
-        <div class="form-grid">
-          <div class="form-field">
-            <label for="team-name">Team Name *</label>
-            <input type="text" id="team-name" name="Team Name" required>
-          </div>
-          <div class="form-field">
-            <label for="team-division">Division *</label>
-            <select id="team-division" name="Division" required>
-              <option value="">Select one&hellip;</option>
-              <option>6U</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label for="roster-size">Approximate Number of Players *</label>
-            <input type="number" id="roster-size" name="Approximate Roster Size" min="1" required>
-          </div>
-          <div class="form-field full-width">
-            <label for="season-division">Current Season Division *</label>
-            <span class="hint">Sample: Chesterfield Red, Affton A1, etc.</span>
-            <input type="text" id="season-division" name="Current Season Division" required>
-          </div>
+    <a class="raffle-promo" href="50-50-raffle.html">
+      <div class="raffle-promo-logo">
+        <img src="images/raffle-5050-logo.webp" alt="St. Louis AAA Blues 50/50 Raffle">
+      </div>
+      <div class="raffle-promo-body">
+        <p class="raffle-promo-eyebrow">Still want to help us get to Quebec?</p>
+        <h3>Enter Our Raffles!</h3>
+        <p>Take a shot at the 50/50 pot, a Blues All-Inclusive Ticket Package, a Louis Vuitton purse and more &mdash; every ticket supports our trip to the Pee-Wee Quebec International Hockey Tournament.</p>
+        <div class="raffle-promo-thumbs">
+          <img src="images/raffles/blues-ticket-package.webp" alt="Blues All-Inclusive Ticket Package">
+          <img src="images/raffles/louis-vuitton-purse.webp" alt="Louis Vuitton purse">
+          <img src="images/raffles/diamond-earrings.webp" alt="Diamond earrings">
+          <img src="images/raffles/scratchers.webp" alt="Scratch-off lottery tickets">
         </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Team Contact</legend>
-        <div class="form-grid">
-          <div class="form-field">
-            <label for="contact-name">Contact Name *</label>
-            <input type="text" id="contact-name" name="Contact Name" required>
-          </div>
-          <div class="form-field">
-            <label for="contact-phone">Phone *</label>
-            <input type="tel" id="contact-phone" name="Contact Phone" required>
-          </div>
-          <div class="form-field">
-            <label for="contact-email">Email *</label>
-            <input type="email" id="contact-email" name="Contact Email" required>
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Player Roster</legend>
-        <p class="placeholder-note" style="margin-bottom:16px;">List up to 10 players from your team. If your roster isn't finalized yet, that's okay &mdash; add who you can and update us later.</p>
-
-        <div class="attendee-row">
-          <p class="attendee-row-label">Player 1</p>
-          <div class="form-grid">
-            <div class="form-field">
-              <label for="player-1-name">Name</label>
-              <input type="text" id="player-1-name" name="Player 1 Name">
-            </div>
-            <div class="form-field">
-              <label for="player-1-dob">Birthdate</label>
-              <input type="date" id="player-1-dob" name="Player 1 Birthdate">
-            </div>
-          </div>
-        </div>
-
-        <div class="attendee-row">
-          <p class="attendee-row-label">Player 2</p>
-          <div class="form-grid">
-            <div class="form-field">
-              <label for="player-2-name">Name</label>
-              <input type="text" id="player-2-name" name="Player 2 Name">
-            </div>
-            <div class="form-field">
-              <label for="player-2-dob">Birthdate</label>
-              <input type="date" id="player-2-dob" name="Player 2 Birthdate">
-            </div>
-          </div>
-        </div>
-
-        <div class="attendee-row">
-          <p class="attendee-row-label">Player 3</p>
-          <div class="form-grid">
-            <div class="form-field">
-              <label for="player-3-name">Name</label>
-              <input type="text" id="player-3-name" name="Player 3 Name">
-            </div>
-            <div class="form-field">
-              <label for="player-3-dob">Birthdate</label>
-              <input type="date" id="player-3-dob" name="Player 3 Birthdate">
-            </div>
-          </div>
-        </div>
-
-        <div class="attendee-row">
-          <p class="attendee-row-label">Player 4</p>
-          <div class="form-grid">
-            <div class="form-field">
-              <label for="player-4-name">Name</label>
-              <input type="text" id="player-4-name" name="Player 4 Name">
-            </div>
-            <div class="form-field">
-              <label for="player-4-dob">Birthdate</label>
-              <input type="date" id="player-4-dob" name="Player 4 Birthdate">
-            </div>
-          </div>
-        </div>
-
-        <div class="attendee-row">
-          <p class="attendee-row-label">Player 5</p>
-          <div class="form-grid">
-            <div class="form-field">
-              <label for="player-5-name">Name</label>
-              <input type="text" id="player-5-name" name="Player 5 Name">
-            </div>
-            <div class="form-field">
-              <label for="player-5-dob">Birthdate</label>
-              <input type="date" id="player-5-dob" name="Player 5 Birthdate">
-            </div>
-          </div>
-        </div>
-
-        <div class="attendee-row">
-          <p class="attendee-row-label">Player 6</p>
-          <div class="form-grid">
-            <div class="form-field">
-              <label for="player-6-name">Name</label>
-              <input type="text" id="player-6-name" name="Player 6 Name">
-            </div>
-            <div class="form-field">
-              <label for="player-6-dob">Birthdate</label>
-              <input type="date" id="player-6-dob" name="Player 6 Birthdate">
-            </div>
-          </div>
-        </div>
-
-        <div class="attendee-row">
-          <p class="attendee-row-label">Player 7</p>
-          <div class="form-grid">
-            <div class="form-field">
-              <label for="player-7-name">Name</label>
-              <input type="text" id="player-7-name" name="Player 7 Name">
-            </div>
-            <div class="form-field">
-              <label for="player-7-dob">Birthdate</label>
-              <input type="date" id="player-7-dob" name="Player 7 Birthdate">
-            </div>
-          </div>
-        </div>
-
-        <div class="attendee-row">
-          <p class="attendee-row-label">Player 8</p>
-          <div class="form-grid">
-            <div class="form-field">
-              <label for="player-8-name">Name</label>
-              <input type="text" id="player-8-name" name="Player 8 Name">
-            </div>
-            <div class="form-field">
-              <label for="player-8-dob">Birthdate</label>
-              <input type="date" id="player-8-dob" name="Player 8 Birthdate">
-            </div>
-          </div>
-        </div>
-
-        <div class="attendee-row">
-          <p class="attendee-row-label">Player 9</p>
-          <div class="form-grid">
-            <div class="form-field">
-              <label for="player-9-name">Name</label>
-              <input type="text" id="player-9-name" name="Player 9 Name">
-            </div>
-            <div class="form-field">
-              <label for="player-9-dob">Birthdate</label>
-              <input type="date" id="player-9-dob" name="Player 9 Birthdate">
-            </div>
-          </div>
-        </div>
-
-        <div class="attendee-row">
-          <p class="attendee-row-label">Player 10</p>
-          <div class="form-grid">
-            <div class="form-field">
-              <label for="player-10-name">Name</label>
-              <input type="text" id="player-10-name" name="Player 10 Name">
-            </div>
-            <div class="form-field">
-              <label for="player-10-dob">Birthdate</label>
-              <input type="date" id="player-10-dob" name="Player 10 Birthdate">
-            </div>
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Waiver &amp; Payment</legend>
-
-        <div class="payment-note">
-          <strong>Registration Fee Payment:</strong> $749 per team, collected via Venmo &mdash;
-          please send your payment to <strong>@AAABLUES2014</strong> and include your team name in
-          the note. Registration and your team's spot are not guaranteed until final payment has
-          been received.
-          <a class="btn btn-gold btn-block" style="margin-top:14px;" href="https://venmo.com/u/aaablues2014?txn=pay&amp;amount=749&amp;note=3v3%20Tournament%20Team%20Registration" target="_blank" rel="noopener noreferrer">Pay $749 via Venmo (@AAABLUES2014)</a>
-        </div>
-
-        <p style="margin:16px 0 0; font-size:0.9rem; color:var(--gray-dark);">
-          By submitting this form, your team and each individual player agree to sign a liability
-          waiver, which will be provided closer to the tournament.
-        </p>
-      </fieldset>
-
-      <button type="submit" class="btn btn-navy btn-block">Submit Team Registration</button>
-    </form>
+        <span class="btn btn-gold raffle-promo-btn">See Our Raffles &rarr;</span>
+      </div>
+    </a>
   </div>
 </section>
 
@@ -463,7 +257,7 @@
       </details>
       <details class="faq-item">
         <summary>Who can play?</summary>
-        <p>Teams and players from the 6U and 8U age groups across the St. Louis region. You don't need a full team to register &mdash; gather a group of friends or teammates and sign up together.</p>
+        <p>Teams and players from the 6U and 8U age groups across the St. Louis region.</p>
       </details>
       <details class="faq-item">
         <summary>Is this an international or competitive-level tournament?</summary>
@@ -483,7 +277,7 @@
       </details>
       <details class="faq-item">
         <summary>When will we know our schedule?</summary>
-        <p>A formal game schedule will be released in December.</p>
+        <p>Tournament schedules will be posted soon. Stay tuned for updates.</p>
       </details>
       <details class="faq-item">
         <summary>How much does it cost, and what's included?</summary>
@@ -491,7 +285,7 @@
       </details>
       <details class="faq-item">
         <summary>Is there a cap on the number of teams?</summary>
-        <p>Yes &mdash; the field is capped at 32 teams to keep the schedule manageable and ensure every team gets their full 8 games. Register early, as spots will go fast.</p>
+        <p>Yes &mdash; the field is capped at 32 teams to keep the schedule manageable and ensure every team gets their full 8 games.</p>
       </details>
       <details class="faq-item">
         <summary>Where is the event held?</summary>

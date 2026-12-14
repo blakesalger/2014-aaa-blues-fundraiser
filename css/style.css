@@ -3239,3 +3239,99 @@ a.price-tile-onsale .price-note {
   letter-spacing: 0;
   color: var(--white);
 }
+
+/* ---- 3v3 page: "registration closed" raffle promo card ---- */
+.raffle-promo {
+  display: grid;
+  grid-template-columns: minmax(200px, 300px) 1fr;
+  gap: 32px;
+  align-items: center;
+  margin-top: 32px;
+  padding: 28px;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+  border: 3px solid var(--gold);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  color: var(--white);
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.raffle-promo:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(4, 30, 66, 0.3);
+}
+
+.raffle-promo-logo {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 8px;
+}
+
+.raffle-promo-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.raffle-promo-eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.raffle-promo-body h3 {
+  margin: 0 0 10px;
+  font-size: 2rem;
+  color: var(--white);
+}
+
+.raffle-promo-body p {
+  margin: 0 0 16px;
+  color: #E4E9F1;
+}
+
+.raffle-promo-body .raffle-promo-eyebrow {
+  color: var(--gold);
+  margin: 0 0 4px;
+}
+
+.raffle-promo-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 420px;
+  margin-bottom: 18px;
+}
+
+.raffle-promo-thumbs img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+}
+
+@media (max-width: 720px) {
+  .raffle-promo {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .raffle-promo-logo {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+
+  .raffle-promo-thumbs {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
