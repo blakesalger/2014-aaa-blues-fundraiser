@@ -3345,8 +3345,8 @@ a.price-tile-onsale .price-note {
 }
 
 .more-raffles-grid .more-raffle-card {
-  flex: 0 0 calc((100% - 60px) / 4);
-  max-width: calc((100% - 60px) / 4);
+  flex: 0 0 calc((100% - 40px) / 3);
+  max-width: calc((100% - 40px) / 3);
 }
 
 @media (max-width: 1000px) {
