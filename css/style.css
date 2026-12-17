@@ -3335,3 +3335,30 @@ a.price-tile-onsale .price-note {
     margin-right: auto;
   }
 }
+
+/* ---- More raffles: centered flex layout so an odd number of cards (5) looks balanced ---- */
+.more-raffles-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.more-raffles-grid .more-raffle-card {
+  flex: 0 0 calc((100% - 60px) / 4);
+  max-width: calc((100% - 60px) / 4);
+}
+
+@media (max-width: 1000px) {
+  .more-raffles-grid .more-raffle-card {
+    flex-basis: calc((100% - 20px) / 2);
+    max-width: calc((100% - 20px) / 2);
+  }
+}
+
+@media (max-width: 560px) {
+  .more-raffles-grid .more-raffle-card {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+}
